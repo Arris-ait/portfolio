@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio BTS SIO | Administration Systèmes & Réseaux</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #263349;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Hero / Contexte (Pitch 30 sec) */
+    .hero-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .info-pill {
+      background: var(--bg);
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .info-pill strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Badges & Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.8rem 0;
+    }
+
+    .tag {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .tag.pro {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .tag.perso {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    /* Projets (Fiches complètes pour l'oral) */
+    .filter-bar {
+      display: flex;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .project-block {
+      background: var(--bg);
+      padding: 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .project-block h4 {
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .project-block ul, .project-block ol {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .project-block li {
+      margin-bottom: 0.4rem;
+    }
+
+    .screenshots-box {
+      margin-top: 1.5rem;
+      background: var(--bg);
+      padding: 1.2rem;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .screenshot-item {
+      background: var(--bg-card);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .screenshot-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .screenshot-item p {
+      padding: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Compétences & Veille & Bilan */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+    }
+
+    .card li {
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE DE NAVIGATION -->
+  <header>
+    <nav>
+      <a href="#accueil" class="logo">MonPortfolio.io</a>
+      <ul class="nav-links">
+        <li><a href="#accueil">Contexte & Parcours</a></li>
+        <li><a href="#projets">Réalisations (Pro & Perso)</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#veille">Veille Technologique</a></li>
+        <li><a href="#bilan">Bilan</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 1. ACCUEIL / CONTEXTE (PITCH 30 SEC POUR L'ORAL) -->
+  <section id="accueil">
+    <!-- À MODIFIER : Ton prénom, nom et formation -->
+    <h1>Prénom NOM</h1>
+    <p class="subtitle">Étudiant en BTS SIO (Option SISR) — Administration des Systèmes et des Réseaux</p>
+
+    <div class="hero-box">
+      <h3>Présentation & Contexte (Support Oral - 30 sec)</h3>
+      <p>
+        <!-- À MODIFIER : Ton pitch rapide de présentation -->
+        Actuellement en BTS Services Informatiques aux Organisations, je me spécialise dans la gestion d'infrastructures réseau, la virtualisation et la sécurisation des systèmes. Ce portfolio regroupe mes réalisations effectuées en milieu professionnel (stage/alternance) ainsi que mes projets techniques réalisés en formation.
+      </p>
+
+      <div class="hero-grid">
+        <div class="info-pill">
+          <strong>Formation</strong>
+          BTS SIO — Option SISR (2025 - 2027)
+        </div>
+        <div class="info-pill">
+          <strong>Entreprise / Stage</strong>
+          <!-- À MODIFIER -->
+          Nom de l'entreprise — Ville (Service Informatique / Support & Infra)
+        </div>
+        <div class="info-pill">
+          <strong>Objectif</strong>
+          Présenter 2 réalisations cette année (et 4 au total en 2e année)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. RÉALISATIONS PRO & PERSO -->
+  <section id="projets">
+    <h2>Mes Réalisations (Pro & Perso)</h2>
+    <p class="subtitle">Chaque projet détaille le contexte, les outils utilisés, les étapes de mise en œuvre, les problèmes résolus et les preuves visuelles.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">Tous les projets</button>
+      <button class="filter-btn" onclick="filterProjects('pro', this)">Projets Professionnels (Stage)</button>
+      <button class="filter-btn" onclick="filterProjects('perso', this)">Projets Personnels / Cours</button>
+    </div>
+
+    <!-- ==================== PROJET 1 (EXEMPLE PRO) ==================== -->
+    <article class="project-card" data-type="pro">
+      <div class="project-header">
+        <div>
+          <span class="tag pro">Projet Professionnel (Stage)</span>
+          <!-- À MODIFIER : Titre du projet 1 -->
+          <h3 style="margin-top: 0.5rem;">Projet 1 : Mise en place d'une infrastructure réseau & serveur sécurisée</h3>
+        </div>
+        <div class="tags">
+          <!-- À MODIFIER : Technologies utilisées -->
+          <span class="tag">Windows Server / AD</span>
+          <span class="tag">Proxmox</span>
+          <span class="tag">Pare-feu / VLAN</span>
+          <span class="tag">GLPI</span>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <!-- Contexte et besoin -->
+        <div class="project-block">
+          <h4>1. Contexte et besoin</h4>
+          <p style="color: var(--text-muted);">
+            <!-- À MODIFIER -->
+            <strong>Contexte :</strong> Mission réalisée au sein de l'entreprise [Nom] qui souhaitait moderniser et segmenter son réseau interne.<br><br>
+            <strong>Besoin :</strong> Centraliser la gestion des utilisateurs et des postes clients, isoler les flux sensibles (administration, invités) et assurer la disponibilité des services critiques.
+          </p>
+        </div>
+
+        <!-- Environnement technologique -->
+        <div class="project-block">
+          <h4>2. Environnement technologique</h4>
+          <ul>
+            <!-- À MODIFIER -->
+            <li><strong>Virtualisation :</strong> Proxmox VE / VMware</li>
+            <li><strong>Systèmes :</strong> Windows Server (Active Directory, DNS, DHCP), Debian Linux</li>
+            <li><strong>Réseau & Sécurité :</strong> Switchs managés (VLAN), Pare-feu IPFire / pfSense</li>
+            <li><strong>Outils :</strong> GLPI (gestion de parc/tickets), PuTTY, Packet Tracer</li>
+          </ul>
+        </div>
+
+        <!-- Réalisation détaillée -->
+        <div class="project-block">
+          <h4>3. Réalisation détaillée (Étapes)</h4>
+          <ol>
+            <!-- À MODIFIER : Étapes claires sans jargon excessif -->
+            <li>Analyse de l'existant et conception du plan d'adressage IP et des VLAN.</li>
+            <li>Déploiement des machines virtuelles sur l'hyperviseur.</li>
+            <li>Installation et configuration du contrôleur de domaine Active Directory et des partages réseau.</li>
+            <li>Configuration des règles de filtrage sur le pare-feu et tests de connectivité.</li>
+            <li>Rédaction de la documentation technique et recette avec le tuteur.</li>
+          </ol>
+        </div>
+
+        <!-- Problèmes rencontrés et solutions -->
+        <div class="project-block">
+          <h4>4. Problèmes rencontrés & Solutions</h4>
+          <ul>
+            <!-- À MODIFIER -->
+            <li><strong>Problème 1 :</strong> Impossibilité pour un poste client de joindre le domaine AD.<br>
+            <em>Solution :</em> Correction du serveur DNS préféré sur la carte réseau client pour pointer vers le contrôleur de domaine.</li>
+            <li><strong>Problème 2 :</strong> Blocage des requêtes HTTPS entre deux sous-réseaux.<br>
+            <em>Solution :</em> Ajustement des règles de routage et ouverture des ports 80/443 sur le pare-feu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bilan et conclusion du projet -->
+      <div class="project-block" style="margin-top: 1.5rem;">
+        <h4>5. Bilan et conclusion du projet</h4>
+        <p style="color: var(--text-muted);">
+          <!-- À MODIFIER -->
+          L'infrastructure est opérationnelle et répond au cahier des charges. Ce projet m'a permis de gagner en autonomie sur le diagnostic réseau et de comprendre l'importance d'une documentation rigoureuse en entreprise.
+        </p>
+      </div>
+
+      <!-- Captures d'écran -->
+      <div class="screenshots-box">
+        <h4 style="color: var(--accent);">6. Captures d'écran du projet</h4>
+        <div class="screenshots-grid">
+          <div class="screenshot-item">
+            <!-- Place tes images dans un dossier "captures" sur GitHub -->
+            <img src="captures/projet1-schema.png" alt="Schéma réseau du projet 1" onerror="this.src='https://placehold.co/600x350/1e293b/38bdf8?text=Capture+1+:+Schema+Reseau'" />
+            <p>Schéma de l'architecture réseau mise en place</p>
+          </div>
+          <div class="screenshot-item">
+            <img src="captures/projet1-config.png" alt="Configuration serveur" onerror="this.src='https://placehold.co/600x350/1e293b/38bdf8?text=Capture+2+:+Configuration'" />
+            <p>Validation de la configuration et tests fonctionnels</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PROJET 2 (EXEMPLE PERSO / COURS) ==================== -->
+    <article class="project-card" data-type="perso">
+      <div class="project-header">
+        <div>
+          <span class="tag perso">Projet Personnel / Formation</span>
+          <!-- À MODIFIER : Titre du projet 2 -->
+          <h3 style="margin-top: 0.5rem;">Projet 2 : Déploiement d'une solution de sauvegarde et supervision</h3>
+        </div>
+        <div class="tags">
+          <span class="tag">Linux Debian</span>
+          <span class="tag">TrueNAS / UrBackup</span>
+          <span class="tag">HTML / CSS</span>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-block">
+          <h4>1. Contexte et besoin</h4>
+          <p style="color: var(--text-muted);">
+            <strong>Contexte :</strong> Projet réalisé en laboratoire technique pour sécuriser les données d'un parc de serveurs et postes clients.<br><br>
+            <strong>Besoin :</strong> Automatiser les sauvegardes incrémentales et pouvoir restaurer rapidement un poste ou un fichier en cas de panne ou de cyberattaque.
+          </p>
+        </div>
+
+        <div class="project-block">
+          <h4>2. Environnement technologique</h4>
+          <ul>
+            <li><strong>Systèmes :</strong> Debian Linux, Windows 10/11, Windows Server</li>
+            <li><strong>Stockage & Sauvegarde :</strong> TrueNAS, UrBackup</li>
+            <li><strong>Réseau :</strong> Partages SMB/NFS, adressage IP statique</li>
+          </ul>
+        </div>
+
+        <div class="project-block">
+          <h4>3. Réalisation détaillée (Étapes)</h4>
+          <ol>
+            <li>Installation d'un serveur de stockage dédié et création des volumes réseau.</li>
+            <li>Déploiement du serveur de sauvegarde et configuration des politiques de rétention.</li>
+            <li>Installation des agents clients sur les postes de travail.</li>
+            <li>Simulation d'une perte de données et test complet de restauration.</li>
+          </ol>
+        </div>
+
+        <div class="project-block">
+          <h4>4. Problèmes rencontrés & Solutions</h4>
+          <ul>
+            <li><strong>Problème :</strong> Droits d'écriture refusés sur le partage réseau.<br>
+            <em>Solution :</em> Attribution des permissions ACL adéquates au compte de service dédié.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-block" style="margin-top: 1.5rem;">
+        <h4>5. Bilan et conclusion du projet</h4>
+        <p style="color: var(--text-muted);">
+          Les sauvegardes s'exécutent automatiquement sans ralentir le réseau. Ce projet m'a appris à anticiper les incidents critiques (Plan de Reprise d'Activité).
+        </p>
+      </div>
+
+      <div class="screenshots-box">
+        <h4 style="color: var(--accent);">6. Captures d'écran du projet</h4>
+        <div class="screenshots-grid">
+          <div class="screenshot-item">
+            <img src="captures/projet2-dashboard.png" alt="Interface de sauvegarde" onerror="this.src='https://placehold.co/600x350/1e293b/f59e0b?text=Capture+1+:+Tableau+de+bord'" />
+            <p>Interface de suivi des sauvegardes clients</p>
+          </div>
+          <div class="screenshot-item">
+            <img src="captures/projet2-restauration.png" alt="Test de restauration" onerror="this.src='https://placehold.co/600x350/1e293b/f59e0b?text=Capture+2+:+Test+Restauration'" />
+            <p>Preuve de restauration réussie après incident</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. COMPÉTENCES ACQUISES -->
+  <section id="competences">
+    <h2>Compétences Acquises</h2>
+    <div class="cards-3">
+      <div class="card">
+        <h3>Gérer le patrimoine informatique</h3>
+        <ul>
+          <li>Recenser et identifier les ressources numériques (GLPI)</li>
+          <li>Gérer les sauvegardes et vérifier leur intégrité</li>
+          <li>Respecter les normes et habilitations (Active Directory)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Répondre aux incidents et demandes</h3>
+        <ul>
+          <li>Collecter, suivre et orienter des demandes d'assistance</li>
+          <li>Diagnostiquer et résoudre un dysfonctionnement réseau/système</li>
+          <li>Rédiger des procédures et fiches de résolution</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Mettre à disposition un service</h3>
+        <ul>
+          <li>Déployer et administrer des serveurs virtualisés</li>
+          <li>Sécuriser les accès (Pare-feu, VLAN, certificats SSL)</li>
+          <li>Réaliser des tests d'intégration et de validation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. VEILLE TECHNOLOGIQUE (#veille) -->
+  <section id="veille">
+    <h2>Veille Technologique</h2>
+    <p class="subtitle">Suivi régulier de l'actualité cybersécurité et infrastructures.</p>
+    <div class="cards-3">
+      <div class="card">
+        <!-- À MODIFIER : Ton thème de veille -->
+        <h3>Thème : Cybersécurité & Vulnérabilités critiques</h3>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">
+          Surveillance des failles critiques (ex: alertes CERT-FR, exécution de code à distance sur les services web) et des bonnes pratiques de durcissement des serveurs.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Outils de veille utilisés</h3>
+        <ul>
+          <li><strong>Alertes officielles :</strong> CERT-FR (ANSSI), CVE Details</li>
+          <li><strong>Agrégateurs :</strong> Feedly (flux RSS spécialisés IT)</li>
+          <li><strong>Communautés :</strong> GitHub, forums techniques et newsletters</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BILAN GLOBAL (POUR LA FIN DE L'ORAL) -->
+  <section id="bilan" style="border-bottom: none;">
+    <h2>Bilan & Perspectives</h2>
+    <div class="cards-3">
+      <div class="card">
+        <h3>Difficultés & Apports</h3>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">
+          <!-- À MODIFIER -->
+          Passer de la théorie en laboratoire aux contraintes réelles de production en entreprise demande de la rigueur. J'ai appris à méthodiquement isoler chaque panne (couche réseau, droits, pare-feu) avant d'intervenir.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Problématiques observées & Pistes d'amélioration</h3>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">
+          <!-- À MODIFIER : Ce que tu pourrais rajouter dans l'entreprise -->
+          En entreprise, l'automatisation du déploiement des postes (MDT/WDS) et le renforcement de la supervision temps réel (Zabbix/Grafana) permettraient de gagner un temps précieux sur la maintenance préventive.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Portfolio BTS SIO — Hébergé sur GitHub Pages
+  </footer>
+
+  <!-- Petit script pour filtrer Pro / Perso pendant l'oral -->
+  <script>
+    function filterProjects(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (type === 'all' || card.dataset.type === type) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
