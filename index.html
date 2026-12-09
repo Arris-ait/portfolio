@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio BTS SIO | Administration Systèmes & Réseaux</title>
+  <title>Portfolio BTS SIO SISR | Arris AIT HAMOU</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -172,7 +172,7 @@
       border-color: rgba(245, 158, 11, 0.3);
     }
 
-    /* Projets (Fiches complètes pour l'oral) */
+    /* Projets */
     .filter-bar {
       display: flex;
       gap: 0.7rem;
@@ -294,6 +294,12 @@
       gap: 1.5rem;
     }
 
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -311,6 +317,16 @@
       margin-bottom: 0.4rem;
     }
 
+    .problematique-box {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--accent);
+      padding: 1.2rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
     footer {
       text-align: center;
       padding: 2rem 1rem;
@@ -324,10 +340,10 @@
   <!-- BARRE DE NAVIGATION -->
   <header>
     <nav>
-      <a href="#accueil" class="logo">MonPortfolio.io</a>
+      <a href="#accueil" class="logo">Arris AIT HAMOU</a>
       <ul class="nav-links">
         <li><a href="#accueil">Contexte & Parcours</a></li>
-        <li><a href="#projets">Réalisations (Pro & Perso)</a></li>
+        <li><a href="#projets">Réalisations</a></li>
         <li><a href="#competences">Compétences</a></li>
         <li><a href="#veille">Veille Technologique</a></li>
         <li><a href="#bilan">Bilan</a></li>
@@ -337,30 +353,27 @@
 
   <!-- 1. ACCUEIL / CONTEXTE (PITCH 30 SEC POUR L'ORAL) -->
   <section id="accueil">
-    <!-- À MODIFIER : Ton prénom, nom et formation -->
-    <h1>Prénom NOM</h1>
-    <p class="subtitle">Étudiant en BTS SIO (Option SISR) — Administration des Systèmes et des Réseaux</p>
+    <h1>Arris AIT HAMOU</h1>
+    <p class="subtitle">Étudiant en BTS SIO (Option SISR) — 2<sup>e</sup> année | Lycée Jacques Brel (Vénissieux)</p>
 
     <div class="hero-box">
-      <h3>Présentation & Contexte (Support Oral - 30 sec)</h3>
+      <h3>Présentation & Contexte</h3>
       <p>
-        <!-- À MODIFIER : Ton pitch rapide de présentation -->
-        Actuellement en BTS Services Informatiques aux Organisations, je me spécialise dans la gestion d'infrastructures réseau, la virtualisation et la sécurisation des systèmes. Ce portfolio regroupe mes réalisations effectuées en milieu professionnel (stage/alternance) ainsi que mes projets techniques réalisés en formation.
+        Actuellement en deuxième année de BTS Services Informatiques aux Organisations (option Solutions d'Infrastructure, Systèmes et Réseaux) au lycée Jacques Brel à Vénissieux, je me spécialise dans l'administration des systèmes, la gestion des réseaux et le support informatique. Dans le cadre de ma formation, j'ai effectué mon stage au sein du groupe <strong>APICIL</strong> à Lyon Part-Dieu, au sein du support informatique de Niveau 2 (N2), où j'ai assuré le traitement d'incidents complexes et la résolution de problématiques liées aux environnements utilisateurs et messageries.
       </p>
 
       <div class="hero-grid">
         <div class="info-pill">
           <strong>Formation</strong>
-          BTS SIO — Option SISR (2025 - 2027)
+          BTS SIO Option SISR (2<sup>e</sup> année)<br>Lycée Jacques Brel — Vénissieux
         </div>
         <div class="info-pill">
-          <strong>Entreprise / Stage</strong>
-          <!-- À MODIFIER -->
-          Nom de l'entreprise — Ville (Service Informatique / Support & Infra)
+          <strong>Stage en Entreprise</strong>
+          APICIL — Lyon Part-Dieu<br>Secteur Informatique — Support Niveau 2 (N2)
         </div>
         <div class="info-pill">
-          <strong>Objectif</strong>
-          Présenter 2 réalisations cette année (et 4 au total en 2e année)
+          <strong>Missions Clés</strong>
+          Résolution de tickets N2, administration messagerie & déploiement Active Directory
         </div>
       </div>
     </div>
@@ -368,29 +381,27 @@
 
   <!-- 2. RÉALISATIONS PRO & PERSO -->
   <section id="projets">
-    <h2>Mes Réalisations (Pro & Perso)</h2>
-    <p class="subtitle">Chaque projet détaille le contexte, les outils utilisés, les étapes de mise en œuvre, les problèmes résolus et les preuves visuelles.</p>
+    <h2>Mes Réalisations (Pro & Formation)</h2>
+    <p class="subtitle">Présentation détaillée de mes missions en entreprise et en laboratoire technique.</p>
 
     <div class="filter-bar">
       <button class="filter-btn active" onclick="filterProjects('all', this)">Tous les projets</button>
-      <button class="filter-btn" onclick="filterProjects('pro', this)">Projets Professionnels (Stage)</button>
-      <button class="filter-btn" onclick="filterProjects('perso', this)">Projets Personnels / Cours</button>
+      <button class="filter-btn" onclick="filterProjects('pro', this)">Projet Professionnel (Stage APICIL)</button>
+      <button class="filter-btn" onclick="filterProjects('perso', this)">Projet Formation (Lycée Jacques Brel)</button>
     </div>
 
-    <!-- ==================== PROJET 1 (EXEMPLE PRO) ==================== -->
+    <!-- ==================== PROJET 1 : STAGE APICIL ==================== -->
     <article class="project-card" data-type="pro">
       <div class="project-header">
         <div>
-          <span class="tag pro">Projet Professionnel (Stage)</span>
-          <!-- À MODIFIER : Titre du projet 1 -->
-          <h3 style="margin-top: 0.5rem;">Projet 1 : Mise en place d'une infrastructure réseau & serveur sécurisée</h3>
+          <span class="tag pro">Projet Professionnel — Stage APICIL</span>
+          <h3 style="margin-top: 0.5rem;">Résolution d'incidents N2 & Archivage d'une boîte mail partagée saturée</h3>
         </div>
         <div class="tags">
-          <!-- À MODIFIER : Technologies utilisées -->
-          <span class="tag">Windows Server / AD</span>
-          <span class="tag">Proxmox</span>
-          <span class="tag">Pare-feu / VLAN</span>
-          <span class="tag">GLPI</span>
+          <span class="tag">Microsoft Outlook / Exchange</span>
+          <span class="tag">Archivage PST / Règles</span>
+          <span class="tag">Outil de Ticketing (ITSM)</span>
+          <span class="tag">Support N2</span>
         </div>
       </div>
 
@@ -399,9 +410,8 @@
         <div class="project-block">
           <h4>1. Contexte et besoin</h4>
           <p style="color: var(--text-muted);">
-            <!-- À MODIFIER -->
-            <strong>Contexte :</strong> Mission réalisée au sein de l'entreprise [Nom] qui souhaitait moderniser et segmenter son réseau interne.<br><br>
-            <strong>Besoin :</strong> Centraliser la gestion des utilisateurs et des postes clients, isoler les flux sensibles (administration, invités) et assurer la disponibilité des services critiques.
+            <strong>Contexte :</strong> Au sein du service informatique N2 d'APICIL (Lyon Part-Dieu), en parallèle du traitement quotidien des tickets escaladés par le N1, un service métier rencontrait des blocages critiques sur sa boîte de messagerie partagée.<br><br>
+            <strong>Besoin :</strong> La boîte partagée avait atteint sa limite de stockage, empêchant la réception et l'envoi de nouveaux messages. Il fallait désengorger rapidement la messagerie principale en archivant les e-mails de plus de 6 mois, tout en conservant un accès simple et fiable à l'historique des anciens échanges.
           </p>
         </div>
 
@@ -409,11 +419,10 @@
         <div class="project-block">
           <h4>2. Environnement technologique</h4>
           <ul>
-            <!-- À MODIFIER -->
-            <li><strong>Virtualisation :</strong> Proxmox VE / VMware</li>
-            <li><strong>Systèmes :</strong> Windows Server (Active Directory, DNS, DHCP), Debian Linux</li>
-            <li><strong>Réseau & Sécurité :</strong> Switchs managés (VLAN), Pare-feu IPFire / pfSense</li>
-            <li><strong>Outils :</strong> GLPI (gestion de parc/tickets), PuTTY, Packet Tracer</li>
+            <li><strong>Messagerie :</strong> Microsoft Outlook, Microsoft Exchange / Microsoft 365</li>
+            <li><strong>Gestion des tickets :</strong> Outil ITSM interne (suivi des incidents N2)</li>
+            <li><strong>Systèmes :</strong> Environnement Windows entreprise, stockage réseau sécurisé</li>
+            <li><strong>Outils d'administration :</strong> Console d'administration messagerie, gestion des droits d'accès partagés</li>
           </ul>
         </div>
 
@@ -421,12 +430,11 @@
         <div class="project-block">
           <h4>3. Réalisation détaillée (Étapes)</h4>
           <ol>
-            <!-- À MODIFIER : Étapes claires sans jargon excessif -->
-            <li>Analyse de l'existant et conception du plan d'adressage IP et des VLAN.</li>
-            <li>Déploiement des machines virtuelles sur l'hyperviseur.</li>
-            <li>Installation et configuration du contrôleur de domaine Active Directory et des partages réseau.</li>
-            <li>Configuration des règles de filtrage sur le pare-feu et tests de connectivité.</li>
-            <li>Rédaction de la documentation technique et recette avec le tuteur.</li>
+            <li>Diagnostic de la boîte partagée : analyse du volume occupé et identification des dossiers les plus lourds.</li>
+            <li>Définition du périmètre avec les utilisateurs : conservation des 6 derniers mois en ligne et archivage des éléments antérieurs.</li>
+            <li>Création et configuration de l'archive dédiée aux e-mails de plus de 6 mois.</li>
+            <li>Déplacement contrôlé des anciens messages vers l'archive et vérification de la libération du quota principal.</li>
+            <li>Tests d'envoi/réception, validation de la consultation de l'archive par les membres du service et clôture du ticket.</li>
           </ol>
         </div>
 
@@ -434,21 +442,19 @@
         <div class="project-block">
           <h4>4. Problèmes rencontrés & Solutions</h4>
           <ul>
-            <!-- À MODIFIER -->
-            <li><strong>Problème 1 :</strong> Impossibilité pour un poste client de joindre le domaine AD.<br>
-            <em>Solution :</em> Correction du serveur DNS préféré sur la carte réseau client pour pointer vers le contrôleur de domaine.</li>
-            <li><strong>Problème 2 :</strong> Blocage des requêtes HTTPS entre deux sous-réseaux.<br>
-            <em>Solution :</em> Ajustement des règles de routage et ouverture des ports 80/443 sur le pare-feu.</li>
+            <li><strong>Problème 1 :</strong> Lenteurs et risques de désynchronisation du client Outlook lors du déplacement d'un grand volume de mails.<br>
+            <em>Solution :</em> Découpage de l'archivage par tranches chronologiques pour éviter le gel de l'application et garantir l'intégrité des données.</li>
+            <li><strong>Problème 2 :</strong> Emplacement de stockage de l'archive devant rester accessible à plusieurs collaborateurs sans perte de droits.<br>
+            <em>Solution :</em> Vérification des permissions sur le dossier partagé et documentation de la procédure d'ouverture de l'archive pour l'équipe.</li>
           </ul>
         </div>
       </div>
 
-      <!-- Bilan et conclusion du projet -->
+      <!-- Bilan du projet -->
       <div class="project-block" style="margin-top: 1.5rem;">
         <h4>5. Bilan et conclusion du projet</h4>
         <p style="color: var(--text-muted);">
-          <!-- À MODIFIER -->
-          L'infrastructure est opérationnelle et répond au cahier des charges. Ce projet m'a permis de gagner en autonomie sur le diagnostic réseau et de comprendre l'importance d'une documentation rigoureuse en entreprise.
+          La boîte de messagerie partagée a retrouvé un fonctionnement fluide et rapide sans aucune perte d'historique pour les collaborateurs. Cette mission m'a appris à gérer une intervention directement impactante pour un service métier, à sécuriser les données avant manipulation et à communiquer clairement avec les utilisateurs.
         </p>
       </div>
 
@@ -457,30 +463,29 @@
         <h4 style="color: var(--accent);">6. Captures d'écran du projet</h4>
         <div class="screenshots-grid">
           <div class="screenshot-item">
-            <!-- Place tes images dans un dossier "captures" sur GitHub -->
-            <img src="captures/projet1-schema.png" alt="Schéma réseau du projet 1" onerror="this.src='https://placehold.co/600x350/1e293b/38bdf8?text=Capture+1+:+Schema+Reseau'" />
-            <p>Schéma de l'architecture réseau mise en place</p>
+            <img src="captures/apicil-quota.png" alt="Diagnostic quota messagerie" onerror="this.src='https://placehold.co/600x350/1e293b/10b981?text=Capture+1+:+Diagnostic+Messagerie'" />
+            <p>Analyse de l'occupation de la boîte partagée avant intervention</p>
           </div>
           <div class="screenshot-item">
-            <img src="captures/projet1-config.png" alt="Configuration serveur" onerror="this.src='https://placehold.co/600x350/1e293b/38bdf8?text=Capture+2+:+Configuration'" />
-            <p>Validation de la configuration et tests fonctionnels</p>
+            <img src="captures/apicil-archive.png" alt="Configuration de l'archive 6 mois" onerror="this.src='https://placehold.co/600x350/1e293b/10b981?text=Capture+2+:+Archive+%3E+6+mois'" />
+            <p>Mise en place de l'archive des mails de plus de 6 mois</p>
           </div>
         </div>
       </div>
     </article>
 
-    <!-- ==================== PROJET 2 (EXEMPLE PERSO / COURS) ==================== -->
+    <!-- ==================== PROJET 2 : ACTIVE DIRECTORY ==================== -->
     <article class="project-card" data-type="perso">
       <div class="project-header">
         <div>
-          <span class="tag perso">Projet Personnel / Formation</span>
-          <!-- À MODIFIER : Titre du projet 2 -->
-          <h3 style="margin-top: 0.5rem;">Projet 2 : Déploiement d'une solution de sauvegarde et supervision</h3>
+          <span class="tag perso">Projet Formation — Lycée Jacques Brel</span>
+          <h3 style="margin-top: 0.5rem;">Déploiement et administration d'une infrastructure Active Directory</h3>
         </div>
         <div class="tags">
-          <span class="tag">Linux Debian</span>
-          <span class="tag">TrueNAS / UrBackup</span>
-          <span class="tag">HTML / CSS</span>
+          <span class="tag">Windows Server</span>
+          <span class="tag">Active Directory (AD DS)</span>
+          <span class="tag">DNS / DHCP</span>
+          <span class="tag">GPO</span>
         </div>
       </div>
 
@@ -488,35 +493,39 @@
         <div class="project-block">
           <h4>1. Contexte et besoin</h4>
           <p style="color: var(--text-muted);">
-            <strong>Contexte :</strong> Projet réalisé en laboratoire technique pour sécuriser les données d'un parc de serveurs et postes clients.<br><br>
-            <strong>Besoin :</strong> Automatiser les sauvegardes incrémentales et pouvoir restaurer rapidement un poste ou un fichier en cas de panne ou de cyberattaque.
+            <strong>Contexte :</strong> Travaux pratiques d'infrastructure réalisés au lycée Jacques Brel dans le cadre de la spécialité SISR.<br><br>
+            <strong>Besoin :</strong> Centraliser l'authentification des utilisateurs, structurer les ressources d'une entreprise simulée par services et appliquer automatiquement des règles de sécurité et de configuration sur l'ensemble des postes clients.
           </p>
         </div>
 
         <div class="project-block">
           <h4>2. Environnement technologique</h4>
           <ul>
-            <li><strong>Systèmes :</strong> Debian Linux, Windows 10/11, Windows Server</li>
-            <li><strong>Stockage & Sauvegarde :</strong> TrueNAS, UrBackup</li>
-            <li><strong>Réseau :</strong> Partages SMB/NFS, adressage IP statique</li>
+            <li><strong>Serveurs :</strong> Windows Server (rôles AD DS, DNS, DHCP)</li>
+            <li><strong>Postes clients :</strong> Windows 10 / Windows 11 intégrés au domaine</li>
+            <li><strong>Virtualisation :</strong> Environnement virtualisé de laboratoire (Proxmox / VMware / VirtualBox)</li>
+            <li><strong>Administration :</strong> Utilisateurs et ordinateurs Active Directory, Gestion des stratégies de groupe (GPO)</li>
           </ul>
         </div>
 
         <div class="project-block">
           <h4>3. Réalisation détaillée (Étapes)</h4>
           <ol>
-            <li>Installation d'un serveur de stockage dédié et création des volumes réseau.</li>
-            <li>Déploiement du serveur de sauvegarde et configuration des politiques de rétention.</li>
-            <li>Installation des agents clients sur les postes de travail.</li>
-            <li>Simulation d'une perte de données et test complet de restauration.</li>
+            <li>Installation de Windows Server, configuration de l'adressage IP fixe et renommage du serveur.</li>
+            <li>Installation du rôle AD DS, promotion en contrôleur de domaine et création de la forêt/domaine.</li>
+            <li>Configuration des services DNS et de l'étendue DHCP pour l'attribution automatique des IP aux clients.</li>
+            <li>Création de l'arborescence des Unités d'Organisation (OU), des groupes de sécurité et des comptes utilisateurs.</li>
+            <li>Mise en place de GPO (lecteurs réseau mappés, restrictions d'accès, politique de mots de passe) et jonction des postes clients au domaine.</li>
           </ol>
         </div>
 
         <div class="project-block">
           <h4>4. Problèmes rencontrés & Solutions</h4>
           <ul>
-            <li><strong>Problème :</strong> Droits d'écriture refusés sur le partage réseau.<br>
-            <em>Solution :</em> Attribution des permissions ACL adéquates au compte de service dédié.</li>
+            <li><strong>Problème 1 :</strong> Erreur lors de l'intégration d'un poste client au domaine (« Domaine introuvable »).<br>
+            <em>Solution :</em> Correction de l'adresse du serveur DNS préféré sur la carte réseau du client afin qu'il pointe vers l'IP du contrôleur de domaine.</li>
+            <li><strong>Problème 2 :</strong> Une GPO utilisateur ne s'appliquait pas immédiatement après création.<br>
+            <em>Solution :</em> Vérification de la liaison de la GPO sur la bonne OU et actualisation forcée via la commande <code>gpupdate /force</code>.</li>
           </ul>
         </div>
       </div>
@@ -524,7 +533,7 @@
       <div class="project-block" style="margin-top: 1.5rem;">
         <h4>5. Bilan et conclusion du projet</h4>
         <p style="color: var(--text-muted);">
-          Les sauvegardes s'exécutent automatiquement sans ralentir le réseau. Ce projet m'a appris à anticiper les incidents critiques (Plan de Reprise d'Activité).
+          L'annuaire Active Directory est pleinement fonctionnel : chaque utilisateur dispose de ses propres accès et environnement de travail dès l'ouverture de session. Ce projet m'a permis de maîtriser les bases indispensables de l'administration Windows en entreprise.
         </p>
       </div>
 
@@ -532,12 +541,12 @@
         <h4 style="color: var(--accent);">6. Captures d'écran du projet</h4>
         <div class="screenshots-grid">
           <div class="screenshot-item">
-            <img src="captures/projet2-dashboard.png" alt="Interface de sauvegarde" onerror="this.src='https://placehold.co/600x350/1e293b/f59e0b?text=Capture+1+:+Tableau+de+bord'" />
-            <p>Interface de suivi des sauvegardes clients</p>
+            <img src="captures/ad-ou.png" alt="Arborescence Active Directory" onerror="this.src='https://placehold.co/600x350/1e293b/f59e0b?text=Capture+1+:+Arborescence+AD'" />
+            <p>Structuration des Unités d'Organisation (OU) et des utilisateurs</p>
           </div>
           <div class="screenshot-item">
-            <img src="captures/projet2-restauration.png" alt="Test de restauration" onerror="this.src='https://placehold.co/600x350/1e293b/f59e0b?text=Capture+2+:+Test+Restauration'" />
-            <p>Preuve de restauration réussie après incident</p>
+            <img src="captures/ad-gpo.png" alt="Gestion des GPO" onerror="this.src='https://placehold.co/600x350/1e293b/f59e0b?text=Capture+2+:+Strategies+GPO'" />
+            <p>Application des stratégies de groupe (GPO) sur un poste client</p>
           </div>
         </div>
       </div>
@@ -551,25 +560,25 @@
       <div class="card">
         <h3>Gérer le patrimoine informatique</h3>
         <ul>
-          <li>Recenser et identifier les ressources numériques (GLPI)</li>
-          <li>Gérer les sauvegardes et vérifier leur intégrité</li>
-          <li>Respecter les normes et habilitations (Active Directory)</li>
+          <li>Administrer les comptes, groupes et droits d'accès sous Active Directory</li>
+          <li>Gérer les quotas et l'archivage des messageries partagées</li>
+          <li>Maintenir la traçabilité et l'intégrité des données utilisateurs</li>
         </ul>
       </div>
       <div class="card">
         <h3>Répondre aux incidents et demandes</h3>
         <ul>
-          <li>Collecter, suivre et orienter des demandes d'assistance</li>
-          <li>Diagnostiquer et résoudre un dysfonctionnement réseau/système</li>
-          <li>Rédiger des procédures et fiches de résolution</li>
+          <li>Traiter et résoudre les tickets escaladés en support Niveau 2 (N2)</li>
+          <li>Diagnostiquer les dysfonctionnements liés aux postes, réseaux et messageries</li>
+          <li>Accompagner les utilisateurs et rédiger des procédures de résolution</li>
         </ul>
       </div>
       <div class="card">
         <h3>Mettre à disposition un service</h3>
         <ul>
-          <li>Déployer et administrer des serveurs virtualisés</li>
-          <li>Sécuriser les accès (Pare-feu, VLAN, certificats SSL)</li>
-          <li>Réaliser des tests d'intégration et de validation</li>
+          <li>Déployer un contrôleur de domaine Windows Server (AD DS, DNS, DHCP)</li>
+          <li>Automatiser la configuration des postes via des stratégies de groupe (GPO)</li>
+          <li>Valider le bon fonctionnement d'un service après intervention</li>
         </ul>
       </div>
     </div>
@@ -577,22 +586,29 @@
 
   <!-- 4. VEILLE TECHNOLOGIQUE (#veille) -->
   <section id="veille">
-    <h2>Veille Technologique</h2>
-    <p class="subtitle">Suivi régulier de l'actualité cybersécurité et infrastructures.</p>
-    <div class="cards-3">
+    <h2>Veille Technologique : Le Phishing et l'Évolution des Arnaques en Ligne</h2>
+
+    <div class="problematique-box">
+      <strong>Problématique :</strong> Comment les techniques de phishing et d'arnaque en ligne évoluent-elles, et comment les particuliers ainsi que les entreprises peuvent-ils s'en protéger ?
+    </div>
+
+    <div class="cards-2" style="margin-bottom: 1.5rem;">
       <div class="card">
-        <!-- À MODIFIER : Ton thème de veille -->
-        <h3>Thème : Cybersécurité & Vulnérabilités critiques</h3>
-        <p style="color: var(--text-muted); margin-top: 0.5rem;">
-          Surveillance des failles critiques (ex: alertes CERT-FR, exécution de code à distance sur les services web) et des bonnes pratiques de durcissement des serveurs.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Outils de veille utilisés</h3>
+        <h3>Description & Axes d'analyse</h3>
         <ul>
-          <li><strong>Alertes officielles :</strong> CERT-FR (ANSSI), CVE Details</li>
-          <li><strong>Agrégateurs :</strong> Feedly (flux RSS spécialisés IT)</li>
-          <li><strong>Communautés :</strong> GitHub, forums techniques et newsletters</li>
+          <li><strong>Nouveaux vecteurs d'attaque :</strong> faux e-mails, SMS frauduleux (<em>smishing</em>), appels téléphoniques usurpés (<em>vishing</em>), faux sites web, arnaques aux QR codes (<em>quishing</em>) et réseaux sociaux.</li>
+          <li><strong>Impact de l'Intelligence Artificielle :</strong> rédaction de messages sans fautes, clonage vocal, deepfakes et personnalisation massive rendant les arnaques beaucoup plus crédibles.</li>
+          <li><strong>Conséquences & Protections :</strong> vol d'identifiants, ransomwares, pertes financières ; déploiement du MFA, filtrage anti-spam, sensibilisation des collaborateurs et bonnes pratiques numériques.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Cadrage du thème & Sources</h3>
+        <ul>
+          <li><strong>Période étudiée :</strong> De 2024 à aujourd'hui (suivi continu durant le BTS SIO).</li>
+          <li><strong>Zone géographique :</strong> Monde entier, avec un focus particulier sur la France.</li>
+          <li><strong>Domaine & Public :</strong> Cybersécurité — Particuliers et entreprises.</li>
+          <li><strong>Outils de veille :</strong> Alertes officielles <em>CERT-FR / ANSSI</em>, <em>Cybermalveillance.gouv.fr</em>, agrégateur de flux RSS (Feedly) et presse spécialisée en cybersécurité.</li>
         </ul>
       </div>
     </div>
@@ -601,29 +617,27 @@
   <!-- 5. BILAN GLOBAL (POUR LA FIN DE L'ORAL) -->
   <section id="bilan" style="border-bottom: none;">
     <h2>Bilan & Perspectives</h2>
-    <div class="cards-3">
+    <div class="cards-2">
       <div class="card">
-        <h3>Difficultés & Apports</h3>
+        <h3>Difficultés rencontrées & Apports</h3>
         <p style="color: var(--text-muted); margin-top: 0.5rem;">
-          <!-- À MODIFIER -->
-          Passer de la théorie en laboratoire aux contraintes réelles de production en entreprise demande de la rigueur. J'ai appris à méthodiquement isoler chaque panne (couche réseau, droits, pare-feu) avant d'intervenir.
+          L'immersion en support N2 chez APICIL m'a confronté à des incidents variés sur un parc informatique de grande envergure. La principale difficulté a été de diagnostiquer rapidement des problèmes complexes tout en respectant les procédures de sécurité et sans interrompre l'activité des collaborateurs. Cette expérience m'a apporté une vraie rigueur méthodologique, de l'autonomie dans le diagnostic et une meilleure communication avec les utilisateurs finaux.
         </p>
       </div>
       <div class="card">
         <h3>Problématiques observées & Pistes d'amélioration</h3>
         <p style="color: var(--text-muted); margin-top: 0.5rem;">
-          <!-- À MODIFIER : Ce que tu pourrais rajouter dans l'entreprise -->
-          En entreprise, l'automatisation du déploiement des postes (MDT/WDS) et le renforcement de la supervision temps réel (Zabbix/Grafana) permettraient de gagner un temps précieux sur la maintenance préventive.
+          Concernant la gestion des messageries partagées, l'intervention manuelle intervient souvent une fois la boîte déjà saturée. Pour améliorer ce point en entreprise, il serait pertinent de mettre en place des <strong>politiques de rétention et d'archivage automatiques</strong> (archivage automatique passé 6 mois) couplées à une alerte préventive à 80 % de capacité, ainsi qu'une fiche réflexe pour le support N1 afin d'accélérer la prise en charge.
         </p>
       </div>
     </div>
   </section>
 
   <footer>
-    Portfolio BTS SIO — Hébergé sur GitHub Pages
+    Arris AIT HAMOU — Portfolio BTS SIO SISR | Lycée Jacques Brel (Vénissieux)
   </footer>
 
-  <!-- Petit script pour filtrer Pro / Perso pendant l'oral -->
+  <!-- Script de filtrage pour l'oral -->
   <script>
     function filterProjects(type, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
